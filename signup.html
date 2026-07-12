@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+<style>
+    .signup-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.signup-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 400px;
+    color: white;
+}
+
+.card-header h2 { margin-bottom: 5px; }
+.card-header p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
+
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; margin-bottom: 5px; font-size: 0.85rem; }
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: white;
+}
+
+.btn-signup {
+    width: 100%;
+    padding: 12px;
+    background: #3b82f6;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-signup:hover { background: #2563eb; }
+.card-footer { text-align: center; margin-top: 20px; font-size: 0.8rem; }
+.card-footer a { color: #3b82f6; text-decoration: none; }
+</style>
+<body>
+    <div class="signup-container">
+    <div class="signup-card">
+        <div class="card-header">
+            <h2>Create Account</h2>
+            <p>Join the PROJ Management System</p>
+        </div>
+        <form id="signupForm">
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="Dr. Arsalan" required>
+            </div>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="arsalan@university.edu" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-signup">Sign Up</button>
+        </form>
+        <div class="card-footer">
+            <p>Already have an account? <a href="./login.html">Login</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

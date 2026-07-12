@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaintainIQ — Enterprise Responsive Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./mediaQuery.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="layout">
+        <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar()"></div>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-left">
+                    <div class="logo-glow"><i class="fa-solid fa-cube"></i></div>
+                    <div>
+                        <h2>Maintain<span>IQ</span></h2>
+                        <span class="badge-pro">ENTERPRISE</span>
+                    </div>
+                </div>
+                <button class="btn-icon mobile-close-btn" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <nav class="nav-section">
+                <span class="nav-title">OVERVIEW</span>
+                <a href="#" class="nav-item active" onclick="closeSidebarOnMobile()"><i class="fa-solid fa-layer-group"></i> Fleet Dashboard</a>
+                <a href="#" class="nav-item" onclick="closeSidebarOnMobile()"><i class="fa-solid fa-qrcode"></i> QR Registry</a>
+                <a href="#" class="nav-item" onclick="closeSidebarOnMobile(); scrollToAI();"><i class="fa-solid fa-bolt-lightning"></i> AI Triage Hub</a>
+                
+                <span class="nav-title" style="margin-top: 24px;">WORKFLOWS</span>
+                <a href="#" class="nav-item" onclick="closeSidebarOnMobile()"><i class="fa-solid fa-clipboard-check"></i> Assigned Tasks <span class="count-badge">4</span></a>
+                <a href="#" class="nav-item" onclick="closeSidebarOnMobile()"><i class="fa-solid fa-clock-rotate-left"></i> Audit Logs</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-card">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=3b82f6&color=fff" alt="Avatar">
+                    <div class="user-details">
+                        <strong>Syed Bilal</strong>
+                        <span>Lead Dispatcher</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-panel">
+            <header class="top-header">
+                <div class="header-left-tools">
+                    <button class="btn-icon hamburger-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+                    
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="Search assets, locations...">
+                    </div>
+                </div>
+                
+                <div class="header-tools">
+                    <button class="btn btn-secondary hide-on-mobile" onclick="openModal('qrModal')"><i class="fa-solid fa-print"></i> Print Labels</button>
+                    <button class="btn btn-glow" onclick="openModal('registerModal')"><i class="fa-solid fa-plus"></i> <span class="btn-text">Register Asset</span></button>
+                </div>
+            </header>
+
+            <section class="kpi-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span>Total Tracked Assets</span>
+                        <i class="fa-solid fa-server icon-blue"></i>
+                    </div>
+                    <div class="metric-val">142 <small>+12 this month</small></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span>Operational Health</span>
+                        <i class="fa-solid fa-heart-pulse icon-green"></i>
+                    </div>
+                    <div class="metric-val">94.3% <small class="text-green">● Optimal</small></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span>Active Issues (Triage)</span>
+                        <i class="fa-solid fa-triangle-exclamation icon-yellow"></i>
+                    </div>
+                    <div class="metric-val">5 <small class="text-yellow">2 High Priority</small></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span>Out of Service</span>
+                        <i class="fa-solid fa-power-off icon-red"></i>
+                    </div>
+                    <div class="metric-val">3 <small class="text-red">Action Needed</small></div>
+                </div>
+            </section>
+
+            <section class="content-card">
+                <div class="card-top">
+                    <div>
+                        <h3>Live Asset Directory</h3>
+                        <p>Real-time telemetry, service schedules, and QR identities.</p>
+                    </div>
+                    <div class="filter-controls">
+                        <select id="statusFilter" class="modern-select">
+                            <option value="ALL">All Statuses</option>
+                            <option value="Operational">Operational</option>
+                            <option value="Issue Reported">Issue Reported</option>
+                            <option value="Out of Service">Out of Service</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Asset ID</th>
+                                <th>Name & Category</th>
+                                <th>Location</th>
+                                <th>Condition</th>
+                                <th>Current State</th>
+                                <th>Next Due Date</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assetTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="triage-grid" id="aiSection">
+                <div class="content-card">
+                    <div class="card-top">
+                        <div>
+                            <h3>📱 Public Reporter Simulation</h3>
+                            <p>Simulating field scan for <strong class="text-blue">PROJ-01</strong></p>
+                        </div>
+                    </div>
+                    <form id="reportForm" onsubmit="event.preventDefault(); triggerAITriage();">
+                        <div class="input-group">
+                            <label>Natural Language Complaint</label>
+                            <textarea id="rawComplaint" rows="4" placeholder="e.g., The projector keeps flickering continuously after 10 minutes of use..."></textarea>
+                        </div>
+                        <div class="grid-2">
+                            <div class="input-group">
+                                <label>Reporter Name</label>
+                                <input type="text" value="Dr. Arsalan (Faculty)">
+                            </div>
+                            <div class="input-group">
+                                <label>Department</label>
+                                <input type="text" value="Computer Science">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-ai" id="aiTriggerBtn">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Execute GenAI Triage
+                        </button>
+                    </form>
+                </div>
+
+                <div class="content-card ai-output-card">
+                    <div class="card-top">
+                        <div>
+                            <h3>🤖 Structured AI Output</h3>
+                            <p>Review telemetry before committing to database.</p>
+                        </div>
+                        <span class="ai-pill"><i class="fa-solid fa-bolt"></i> Gemini Pro</span>
+                    </div>
+
+                    <div id="aiLoading" class="ai-loading state-hidden">
+                        <div class="spinner"></div>
+                        <p>Analyzing telemetry & historical failure patterns...</p>
+                    </div>
+
+                    <div id="aiForm" class="ai-form-content">
+                        <div class="input-group">
+                            <label>Structured Title</label>
+                            <input type="text" id="aiTitle" value="Thermal Throttling & HDMI Port 1 Failure">
+                        </div>
+                        <div class="grid-2">
+                            <div class="input-group">
+                                <label>Category</label>
+                                <input type="text" id="aiCategory" value="Hardware / Display">
+                            </div>
+                            <div class="input-group">
+                                <label>Risk Priority</label>
+                                <select id="aiPriority" class="modern-select border-red">
+                                    <option>Low</option>
+                                    <option>Medium</option>
+                                    <option selected>High (Disruption)</option>
+                                    <option>Critical (Hazard)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Safe Diagnostic Checks (Advisory)</label>
+                            <div class="ai-checklist-box" id="aiChecks">
+                                <label class="check-item"><input type="checkbox" checked> Inspect fan vents for severe dust accumulation.</label>
+                                <label class="check-item"><input type="checkbox" checked> Test connection on HDMI Port 2 using a certified cable.</label>
+                                <label class="check-item"><input type="checkbox"> Verify main power grounding to rule out voltage spikes.</label>
+                            </div>
+                        </div>
+                        <button class="btn btn-success" onclick="confirmTriage()">
+                            <i class="fa-solid fa-check-double"></i> Approve & Dispatch Technician
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="qrModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Asset Identity Tag</h3>
+                <button class="btn-icon" onclick="closeModal('qrModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="print-card">
+                    <span class="print-org">MAINTAIN IQ — DIGITAL IDENTITY</span>
+                    <h4>Classroom Projector 01</h4>
+                    <span class="tag-code">PROJ-01</span>
+                    <div class="qr-render">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maintainiq.com/public/PROJ-01&color=0f172a" alt="QR Code">
+                    </div>
+                    <p><i class="fa-solid fa-camera"></i> Scan to open public safety page</p>
+                    <small>Location: Room 302, Block A (Academic Wing)</small>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="alert('Public URL Copied!')"><i class="fa-solid fa-link"></i> Copy Link</button>
+                    <button class="btn btn-glow" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Sheet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Register New Asset</h3>
+                <button class="btn-icon" onclick="closeModal('registerModal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault(); addNewAsset();">
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Asset Code</label>
+                            <input type="text" id="newCode" placeholder="e.g., HVAC-09" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Category</label>
+                            <input type="text" id="newCat" placeholder="e.g., HVAC Systems" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Asset Name</label>
+                        <input type="text" id="newName" placeholder="e.g., Inverter AC 2.0 Ton" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Location</label>
+                        <input type="text" id="newLoc" placeholder="e.g., Auditorium Hall" required>
+                    </div>
+                    <button type="submit" class="btn btn-glow full-width" style="margin-top: 10px;">Commit to Registry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast state-hidden"><i class="fa-solid fa-circle-check text-green"></i> <span id="toastMsg">Success</span></div>
+
+
+    
+    <script src="./script.js"></script>
+</body>
+</html>

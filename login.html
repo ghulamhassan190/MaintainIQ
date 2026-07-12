@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>/* Login Page ke liye specific styling jo Signup se match karti hai */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 400px;
+    color: white;
+}
+
+/* Header aur Inputs wahi rahenge jo Signup mein hain */
+.auth-card .card-header h2 { margin-bottom: 5px; }
+.auth-card .card-header p { color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px; }
+
+.auth-card .input-group { margin-bottom: 15px; }
+.auth-card .input-group label { display: block; margin-bottom: 5px; font-size: 0.85rem; }
+.auth-card .input-group input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: white;
+}
+
+/* Button ki styling (Aap chahein to Login ke liye color change kar sakte hain) */
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background: #3b82f6; /* Purple look for login */
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover { background: #3b82f6; }
+
+.card-footer { text-align: center; margin-top: 20px; font-size: 0.8rem; }
+.card-footer a { color: #3b82f6; text-decoration: none; }</style>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+        <div class="card-header">
+            <h2>Login</h2>
+            <p>Welcome back! Please enter your details.</p>
+        </div>
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" placeholder="email@university.edu" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-login">Sign In</button>
+        </form>
+        <div class="card-footer">
+            <p>Don't have an account? <a href="signup.html">Sign up for free</a></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
